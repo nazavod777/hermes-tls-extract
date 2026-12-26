@@ -1,0 +1,86 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hermes-tls-extract"
+version = "0.1.0"
+description = "Local TLS/HTTP2/HTTP3 browser-impersonating web_extract backend for Hermes Agent"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "nazavod777" }]
+keywords = [
+    "hermes-agent",
+    "hermes-plugin",
+    "tls",
+    "ja4",
+    "http2",
+    "http3",
+    "curl-cffi",
+    "web-extraction",
+    "markdown",
+    "pdf",
+    "async",
+    "cli",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Text Processing :: Markup :: HTML",
+]
+dependencies = [
+    "curl-cffi>=0.14",
+    "trafilatura>=2.0",
+    "lxml>=5.0",
+    "markdownify>=1.2.0",
+    "pypdf>=5.0",
+    "charset-normalizer>=3.0",
+    "pyyaml>=6.0",
+    "markupever>=0.5.0",
+    "ada-url>=4.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/nazavod777/hermes-tls-extract"
+Repository = "https://github.com/nazavod777/hermes-tls-extract"
+Issues = "https://github.com/nazavod777/hermes-tls-extract/issues"
+Changelog = "https://github.com/nazavod777/hermes-tls-extract/blob/main/CHANGELOG.md"
+Documentation = "https://github.com/nazavod777/hermes-tls-extract/tree/main/docs"
+
+[project.optional-dependencies]
+fast-pdf = ["pymupdf>=1.24"]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.8",
+]
+
+[project.scripts]
+hermes-tls-extract = "tls_extract.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["tls_extract*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
+testpaths = ["tests"]
+markers = ["live: live network tests (opt-in)"]
+addopts = "-m 'not live'"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 110
+
+[tool.ruff.lint.per-file-ignores]
+# Repo root contains __init__.py as the Hermes directory-plugin entrypoint in a hyphenated dir.
+"__init__.py" = ["N999"]
+"**/__init__.py" = ["N999"]

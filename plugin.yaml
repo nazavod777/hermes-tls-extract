@@ -1,0 +1,124 @@
+manifest_version: 2
+name: hermes-tls-extract
+label: TLS Extract
+version: "0.1.0"
+kind: backend
+author: nazavod777
+license: MIT
+homepage: https://github.com/nazavod777/hermes-tls-extract
+description: >
+  Local TLS/HTTP2/HTTP3 browser-impersonating web_extract backend for Hermes Agent.
+  Zero API keys required, with parallel async extraction, SPA hydration rescue, and PDF support.
+requires_hermes: ">=0.20"
+provides_web_providers:
+  - tls-extract
+provides_tools: []
+provides_hooks: []
+config_schema:
+  profile:
+    type: str
+    default: chrome
+    description: Primary browser TLS impersonation profile (e.g. chrome, firefox, safari, chrome136).
+  escalation_profiles:
+    type: list
+    default:
+      - firefox
+      - safari
+      - chrome136
+    description: Ordered fallback impersonation profiles tried on retryable soft blocks.
+  transport:
+    type: str
+    default: auto
+    description: Transport backend selection (auto, curl_cffi, curl_impersonate).
+  curl_impersonate_bin:
+    type: str
+    default: ""
+    description: Optional path to curl-impersonate binary when using curl_impersonate or auto transport.
+  http3:
+    type: bool
+    default: false
+    description: Enable HTTP/3 negotiation when supported by the active transport.
+  max_concurrency:
+    type: int
+    default: 8
+    description: Maximum number of concurrent URL extractions across all hosts.
+  max_per_host:
+    type: int
+    default: 2
+    description: Maximum number of concurrent requests per target host.
+  connect_timeout_s:
+    type: float
+    default: 10.0
+    description: TCP/TLS connection timeout in seconds.
+  read_timeout_s:
+    type: float
+    default: 20.0
+    description: Response read timeout in seconds.
+  total_timeout_s:
+    type: float
+    default: 30.0
+    description: End-to-end per-request timeout in seconds.
+  max_redirects:
+    type: int
+    default: 10
+    description: Maximum number of HTTP redirects to follow safely.
+  max_retries:
+    type: int
+    default: 2
+    description: Maximum retry attempts for transient failures or soft blocks.
+  max_html_bytes:
+    type: int
+    default: 5242880
+    description: Maximum HTML/text response body size in bytes.
+  max_pdf_bytes:
+    type: int
+    default: 15728640
+    description: Maximum PDF response body size in bytes.
+  proxy:
+    type: secret
+    env: HERMES_TLS_EXTRACT_PROXY
+    default: ""
+    description: Primary outbound proxy URL (http, https, socks5, socks5h) with explicit host and port.
+  fallback_proxy:
+    type: secret
+    env: HERMES_TLS_EXTRACT_FALLBACK_PROXY
+    default: ""
+    description: Optional fallback proxy URL used on retryable soft blocks or rate limits.
+  proxy_mode:
+    type: str
+    default: auto
+    description: Proxy resolution mode (auto, direct, env).
+  verify_tls:
+    type: bool
+    default: true
+    description: Verify upstream TLS certificates.
+  extract_mode:
+    type: str
+    default: auto
+    description: Content extraction mode (auto, article, full, raw).
+  accept_language:
+    type: str
+    default: en-US,en;q=0.9
+    description: Accept-Language header sent on outbound requests.
+  enable_spa_rescue:
+    type: bool
+    default: true
+    description: Recover article content from embedded SPA hydration JSON when body HTML is sparse.
+  enable_pdf:
+    type: bool
+    default: true
+    description: Extract text from PDF responses.
+  enable_site_fast_paths:
+    type: bool
+    default: true
+    description: Enable lightweight fast-path extractors for supported public sites.
+  domain_rules:
+    type: list
+    default: []
+    description: Ordered list of per-domain override rule dicts (first matching pattern wins).
+optional_env:
+  - HERMES_TLS_EXTRACT_PROFILE
+  - HERMES_TLS_EXTRACT_PROXY
+  - HERMES_TLS_EXTRACT_FALLBACK_PROXY
+  - HERMES_TLS_EXTRACT_CURL_BIN
+  - HERMES_TLS_EXTRACT_CONFIG
